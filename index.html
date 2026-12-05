@@ -85,13 +85,21 @@
   .install ol { margin: 0; padding-left: 22px; }
   .install li { margin: 6px 0; }
   .install li::marker { color: var(--cyan); font-weight: 700; }
-  .cmd { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; max-width: 560px;
+  .cmd { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; max-width: 660px;
          background: #070818; border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 8px 14px; }
   .cmd code { flex: 1; font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gold); overflow-x: auto; white-space: nowrap; }
   .copy { flex: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
           background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
   .copy:hover { background: rgba(255,255,255,.14); }
   .note { color: var(--faint); font-size: 14px; }
+  .note a { color: var(--muted); }
+  .oneline { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .oneline h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 19px; }
+  .oneline p { margin: 0; color: var(--muted); font-size: 15px; }
+  .oneline p.note { margin-top: 8px; font-size: 14px; color: var(--faint); }
+  .pill { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #0b0d24;
+          background: var(--cyan); padding: 3px 8px; border-radius: 999px; }
+  h3.or { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
   [hidden] { display: none !important; }
 
   .shots.one { grid-template-columns: 1fr; margin-bottom: 20px; }
@@ -174,8 +182,22 @@
   </section>
 
   <section class="step" aria-labelledby="s3" id="step3" hidden>
-    <div class="step-head"><span class="num">3</span><h2 id="s3">Download</h2></div>
+    <div class="step-head"><span class="num">3</span><h2 id="s3">Install</h2></div>
     <div class="download">
+      <div class="oneline" id="cmd-win" hidden>
+        <h3>Install with one command <span class="pill">Recommended</span></h3>
+        <p>Press the <b>Windows key</b>, type <b>PowerShell</b> and open it. Paste this and press <b>Enter</b>:</p>
+        <div class="cmd"><code id="win-cmd">irm https://crust4real.github.io/game-on-mac/install.ps1 | iex</code><button class="copy" data-copy="win-cmd" type="button">Copy</button></div>
+        <p class="note">It picks the build for your chip, checks it against the official checksum, adds Game on Mac to the Start menu and desktop, and opens it, with no "Windows protected your PC" pop-up. No admin needed. Run it again any time to update; remove it in Settings → Apps. <a href="https://github.com/crust4real/game-on-mac/blob/main/install.ps1">Read the script</a>.<br>
+        If <b>Smart App Control</b> is turned on, Windows blocks apps that aren't code-signed however they're installed, and Game on Mac isn't signed yet.</p>
+      </div>
+      <div class="oneline" id="cmd-mac" hidden>
+        <h3>Install with one command <span class="pill">Recommended</span></h3>
+        <p>Press <b>Command-Space</b>, type <b>Terminal</b> and press Return. Paste this and press <b>Return</b>:</p>
+        <div class="cmd"><code id="mac-one">curl -fsSL https://crust4real.github.io/game-on-mac/install.sh | sh</code><button class="copy" data-copy="mac-one" type="button">Copy</button></div>
+        <p class="note">It picks the build for your chip, checks it against the official checksum, puts Game on Mac in Applications, and opens it. You skip the "can't be opened" block, so no extra Terminal step. Run it again any time to update. <a href="https://github.com/crust4real/game-on-mac/blob/main/install.sh">Read the script</a>.</p>
+      </div>
+      <h3 class="or">Or download it yourself</h3>
       <div class="dl-row">
         <a class="btn" id="dl" href="#" aria-disabled="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg>
@@ -186,7 +208,7 @@
       <p class="why" id="why"></p>
 
       <div class="install" id="install-mac" hidden>
-        <h3>Install on your Mac</h3>
+        <h3>If you downloaded the zip</h3>
         <ol>
           <li>Open the downloaded zip. You get <b>Game on Mac</b>.</li>
           <li>Drag <b>Game on Mac</b> into your <b>Applications</b> folder.</li>
@@ -199,11 +221,11 @@
       </div>
 
       <div class="install" id="install-win" hidden>
-        <h3>Install on Windows</h3>
+        <h3>If you downloaded the zip</h3>
         <ol>
-          <li>Right-click the downloaded zip and choose <b>Extract All</b>.</li>
-          <li>Double-click <b>Game on Mac.exe</b>. There's nothing to install.</li>
-          <li>If "Windows protected your PC" appears, click <b>More info</b>, then <b>Run anyway</b>. It shows because this free app isn't code-signed.</li>
+          <li>Right-click the downloaded zip and choose <b>Extract All</b>. Don't open the app from inside the zip.</li>
+          <li>Double-click <b>Game on Mac.exe</b> in the extracted folder. There's nothing to install.</li>
+          <li>If "Windows protected your PC" appears, click <b>More info</b>, then <b>Run anyway</b>. It shows because this free app isn't code-signed yet. The one command above avoids it.</li>
         </ol>
       </div>
     </div>
@@ -287,6 +309,8 @@
     $("why").textContent = chip.why;
     $("install-mac").hidden = os !== "mac";
     $("install-win").hidden = os !== "win";
+    $("cmd-mac").hidden = os !== "mac";
+    $("cmd-win").hidden = os !== "win";
     history.replaceState(null, "", "#" + id);
   }
 

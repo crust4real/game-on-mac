@@ -5,5 +5,11 @@
     "GameOnMac-mac-intel.zip": 28925419,
     "GameOnMac-windows-arm64.zip": 26744978,
     "GameOnMac-windows-x64.zip": 28107833
+  },
+  "sha256": {
+    "GameOnMac-mac-apple-silicon.zip": "e903ad2a56f6cf8a33f8f37bd1cb1b8727d6b06e09acef2b6aeda7c1c117169e",
+    "GameOnMac-mac-intel.zip": "078b8b096e77cc0792c9bda9d441a12b1d2603d91056b734c510759797a19059",
+    "GameOnMac-windows-arm64.zip": "6ed4fe6ed055cccd70047ff2e0f1225e8e31da29391a1dd8f947730263d77ded",
+    "GameOnMac-windows-x64.zip": "096a87146c441704f0cbf685299ba2cbe7d775b7efc5c2b4ae034da0571ba876"
   }
 }
