@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "luanti",
+      "name": "Luanti",
+      "developer": "Luanti team",
+      "genre": "Sandbox",
+      "color": "#4caf50",
+      "version": "5.18.1",
+      "description": "Build, mine and explore endless block worlds, alone or with friends. Thousands of free mods and games to add.",
+      "source": "https://github.com/luanti-org/luanti",
+      "builds": [
+        {
+          "platform": "win",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1-win64.zip",
+          "size": 17822232,
+          "sha256": "f83e985f3cad0ea69bc121086a15f2fdb726f282ff5e429fe998df91fa33d2fc",
+          "launch": "luanti.exe"
+        },
+        {
+          "platform": "mac",
+          "arch": "arm64",
+          "format": "zip",
+          "url": "https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti_5.18.1_macos12.3_arm64.zip",
+          "size": 13713436,
+          "sha256": "97d520040c8ac7079b7e085a129be15691c088e0396d00add248603a1891d673"
+        },
+        {
+          "platform": "mac",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti_5.18.1_macos12.3_x86_64.zip",
+          "size": 14353828,
+          "sha256": "f27d22eb62971e3678e7aa114b8bde799e064e4b8fd39d1634ccdc7032197292"
+        }
+      ],
+      "price": 0
+    },
+    {
+      "id": "osu",
+      "name": "osu!",
+      "developer": "ppy",
+      "genre": "Rhythm",
+      "color": "#ff66aa",
+      "version": "2026.1117.0",
+      "description": "Click, tap and slide to the beat. A fast rhythm game with a huge library of community-made maps.",
+      "source": "https://github.com/ppy/osu",
+      "builds": [
+        {
+          "platform": "mac",
+          "arch": "arm64",
+          "format": "zip",
+          "url": "https://github.com/ppy/osu/releases/download/2026.1117.0-lazer/osu.app.Apple.Silicon.zip",
+          "size": 194735097,
+          "sha256": "50bd11533d5468ae9bc3c15aa24824cd26ef5beb983eed53cf20ff0d9949a55f"
+        },
+        {
+          "platform": "mac",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/ppy/osu/releases/download/2026.1117.0-lazer/osu.app.Intel.zip",
+          "size": 197323509,
+          "sha256": "32c84a4d696c868d86c43c6b76fda64e646420e388fbf1d403e550a9ff792aad"
+        }
+      ],
+      "price": 0
+    },
+    {
+      "id": "supertux",
+      "name": "SuperTux",
+      "developer": "SuperTux team",
+      "genre": "Platformer",
+      "color": "#3d8bfd",
+      "version": "0.7.0.1",
+      "description": "Run and jump through icy worlds as Tux the penguin in this classic side-scrolling platformer.",
+      "source": "https://github.com/SuperTux/supertux",
+      "builds": [
+        {
+          "platform": "win",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/SuperTux/supertux/releases/download/v0.7.0.1/SuperTux-v0.7.0.1-win64-portable.zip",
+          "size": 317316958,
+          "sha256": "0c13027f052d8978715c81bb131c33364309eec94179a408388c5bf4ed995fc9",
+          "launch": "supertux2.exe"
+        },
+        {
+          "platform": "mac",
+          "arch": "arm64",
+          "format": "dmg",
+          "url": "https://github.com/SuperTux/supertux/releases/download/v0.7.0.1/SuperTux-v0.7.0.1-Darwin-arm64.dmg",
+          "size": 294560199,
+          "sha256": "a264fe0856343a3164b6c22c9ebcf2bc90d147da85d6c373e0101f433eb295fb"
+        },
+        {
+          "platform": "mac",
+          "arch": "x64",
+          "format": "dmg",
+          "url": "https://github.com/SuperTux/supertux/releases/download/v0.7.0.1/SuperTux-v0.7.0.1-Darwin-x86_64.dmg",
+          "size": 294798506,
+          "sha256": "47fae48c3cd192ffa136f1e1dfee51f680d482372124ffad756355827e42a89a"
+        }
+      ],
+      "price": 0
+    },
+    {
+      "id": "shattered-pd",
+      "name": "Shattered Pixel Dungeon",
+      "developer": "Shattered Pixel",
+      "genre": "Roguelike",
+      "color": "#c9a227",
+      "version": "4.0.3",
+      "description": "Dive into a new dungeon every run. Pick a hero, find loot and see how deep you can get.",
+      "source": "https://github.com/00-Evan/shattered-pixel-dungeon",
+      "builds": [
+        {
+          "platform": "win",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-Windows.zip",
+          "size": 108757157,
+          "sha256": "5b58dc8ffb58130ba462090252a9dc547c4c0c4b0e693451c0896935b284f006"
+        },
+        {
+          "platform": "mac",
+          "arch": "any",
+          "format": "zip",
+          "url": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-macOS.zip",
+          "size": 109912669,
+          "sha256": "321038ea3781b18977656ffda2ccccbda6c439d06e84a0d934202342d6f94f30"
+        }
+      ],
+      "price": 0
+    },
+    {
+      "id": "openra",
+      "name": "OpenRA",
+      "developer": "OpenRA team",
+      "genre": "Strategy",
+      "color": "#d9534f",
+      "version": "20250330",
+      "description": "Real-time strategy rebuilt for modern computers: classic Red Alert style battles, skirmish and online play.",
+      "source": "https://github.com/OpenRA/OpenRA",
+      "builds": [
+        {
+          "platform": "win",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330-x64-winportable.zip",
+          "size": 73079233,
+          "launch": "RedAlert.exe"
+        },
+        {
+          "platform": "mac",
+          "arch": "any",
+          "format": "dmg",
+          "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+          "size": 159559841
+        }
+      ],
+      "price": 0
+    },
+    {
+      "id": "taisei",
+      "name": "Taisei",
+      "developer": "Taisei Project",
+      "genre": "Shoot 'em up",
+      "color": "#9b59b6",
+      "version": "1.4.6",
+      "description": "Dodge dense bullet patterns and blast through stages in a fast, colorful arcade shooter.",
+      "source": "https://github.com/taisei-project/taisei",
+      "builds": [
+        {
+          "platform": "win",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/taisei-project/taisei/releases/download/v1.4.6/Taisei-1.4.6-windows-x86_64.zip",
+          "size": 212959379,
+          "sha256": "59e5fd6fa9458aeecbf18b2fde6dfe036fc9512b38a90106831f75adfc68cd88",
+          "launch": "taisei.exe"
+        },
+        {
+          "platform": "mac",
+          "arch": "universal",
+          "format": "dmg",
+          "url": "https://github.com/taisei-project/taisei/releases/download/v1.4.6/Taisei-1.4.6-universal.dmg",
+          "size": 220638746,
+          "sha256": "6b5f9dd511999992b96bc20dc01fcc922d673828480d48d354860abecd41240b"
+        }
+      ],
+      "price": 0
+    },
+    {
+      "id": "endless-sky",
+      "name": "Endless Sky",
+      "developer": "Endless Sky team",
+      "genre": "Space",
+      "color": "#2bb3c0",
+      "version": "0.11.4",
+      "description": "Trade, fight and explore across the galaxy. Upgrade your ship and choose your own story.",
+      "source": "https://github.com/endless-sky/endless-sky",
+      "builds": [
+        {
+          "platform": "win",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/endless-sky/endless-sky/releases/download/v0.11.4/EndlessSky-win64-v0.11.4.zip",
+          "size": 370965835,
+          "sha256": "d795bf08472089ade412fa3d1167bb6f0ee0cb553025a930328d635de6364ccc",
+          "launch": "Endless Sky.exe"
+        },
+        {
+          "platform": "mac",
+          "arch": "any",
+          "format": "dmg",
+          "url": "https://github.com/endless-sky/endless-sky/releases/download/v0.11.4/Endless-Sky-v0.11.4.dmg",
+          "size": 379445670,
+          "sha256": "5c074dabc8cbe6fb55d453d8d7f640320998214dfba4f6a4a9ef5ed7535517cc"
+        }
+      ],
+      "price": 0
+    }
+  ]
+}

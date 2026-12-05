@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game on Mac — Download</title>
+<meta name="description" content="Game on Mac: a free game store for Mac and Windows that gets each game in the version made for your chip, optimizes it, and lets you press Play.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root {
+    --bg1: #0a0c22; --bg2: #1e0c2e;
+    --text: #eef1ff; --muted: #a9aecb; --faint: #6f7497;
+    --line: rgba(255,255,255,.10); --card: rgba(255,255,255,.04); --card-hover: rgba(255,255,255,.07);
+    --cyan: #5ae6ff; --gold: #ffd65a; --purple: #be5aff; --red: #ff506e;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg1); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 70% -10%, rgba(190,90,255,.16), transparent 60%),
+                radial-gradient(900px 500px at 0% 20%, rgba(90,230,255,.10), transparent 60%),
+                linear-gradient(180deg, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+  }
+  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
+
+  header { display: flex; align-items: center; gap: 20px; }
+  header img { width: 84px; height: 84px; flex: none; filter: drop-shadow(0 8px 24px rgba(90,230,255,.25)); }
+  h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: .5px; }
+  h1 span { color: var(--cyan); }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 18px; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 36px 0 44px; }
+  .shots img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line);
+               box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+
+  section.step { margin-top: 36px; }
+  .step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .num { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+         background: rgba(90,230,255,.14); color: var(--cyan); font-weight: 700; font-size: 15px; transform: translateY(-2px); }
+  h2 { margin: 0; font-size: 22px; }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .choice { position: relative; display: block; cursor: pointer; padding: 18px 20px; border-radius: var(--radius);
+            background: var(--card); border: 1px solid var(--line); transition: background .15s, border-color .15s, box-shadow .15s; }
+  .choice:hover { background: var(--card-hover); }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice:has(input:checked) { border-color: var(--cyan); background: rgba(90,230,255,.08);
+                               box-shadow: 0 0 0 1px var(--cyan), 0 10px 30px rgba(90,230,255,.12); }
+  .choice:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .choice .title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+  .choice .sub { display: block; color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+  .choice .radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--faint); transition: .15s; }
+  .choice:has(input:checked) .radio { border-color: var(--cyan); background: radial-gradient(circle, var(--cyan) 0 4px, transparent 5px); }
+  .badge { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+           color: #1a1030; background: var(--gold); padding: 3px 8px; border-radius: 999px; }
+  .os-icon { width: 26px; height: 26px; flex: none; color: var(--cyan); }
+
+  .hint { margin: 14px 2px 0; color: var(--muted); font-size: 14.5px; }
+  .hint strong { color: var(--text); font-weight: 600; }
+  .detect { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; font-size: 14.5px; color: var(--muted);
+            background: rgba(255,255,255,.03); border: 1px dashed var(--line); }
+  .detect b { color: var(--text); }
+
+  .download { margin-top: 18px; padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+  .dl-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px;
+         color: #0b0d24; background: linear-gradient(180deg, #7eedff, var(--cyan)); padding: 15px 24px; border-radius: 12px;
+         box-shadow: 0 10px 28px rgba(90,230,255,.28); transition: transform .1s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(90,230,255,.38); }
+  .btn:active { transform: translateY(0); }
+  .btn[aria-disabled="true"] { pointer-events: none; opacity: .45; box-shadow: none; }
+  .btn svg { width: 20px; height: 20px; }
+  .dl-meta { color: var(--muted); font-size: 14.5px; }
+  .dl-meta b { color: var(--text); }
+  .why { margin: 16px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  .install { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .install h3 { margin: 0 0 10px; font-size: 17px; }
+  .install ol { margin: 0; padding-left: 22px; }
+  .install li { margin: 6px 0; }
+  .install li::marker { color: var(--cyan); font-weight: 700; }
+  .cmd { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; max-width: 560px;
+         background: #070818; border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 8px 14px; }
+  .cmd code { flex: 1; font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gold); overflow-x: auto; white-space: nowrap; }
+  .copy { flex: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
+          background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .copy:hover { background: rgba(255,255,255,.14); }
+  .note { color: var(--faint); font-size: 14px; }
+  [hidden] { display: none !important; }
+
+  .shots.one { grid-template-columns: 1fr; margin-bottom: 20px; }
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0; }
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .game { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .game .tile { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 17px; }
+  .game b { display: block; font-size: 15.5px; }
+  .game span { display: block; color: var(--muted); font-size: 13px; }
+  .game .builds { color: var(--faint); font-size: 12.5px; margin-top: 2px; }
+  .about div { padding: 16px 18px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .about b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 2px; }
+  footer { margin-top: 40px; color: var(--faint); font-size: 13.5px; text-align: center; }
+
+  @media (max-width: 680px) {
+    .games { grid-template-columns: 1fr; }
+    main { padding-top: 32px; }
+    header img { width: 64px; height: 64px; }
+    .shots { grid-template-columns: 1fr; }
+    .choices, .about { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { #stars { display: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <img src="assets/icon.png" alt="">
+    <div>
+      <h1>Game <span>on Mac</span></h1>
+      <p class="tag">Get free games, optimized for your computer's chip, then press Play. For Mac and Windows.</p>
+    </div>
+  </header>
+
+  <div class="shots one">
+    <img src="assets/store.png" width="1200" height="780" alt="The Game on Mac store showing free games, each marked as native for this computer's processor">
+  </div>
+
+  <div class="about">
+    <div><b>Native build for your chip</b>Game on Mac picks each game's version made for your processor, so Apple-chip Macs skip Rosetta 2 and ARM PCs skip emulation when a native version exists.</div>
+    <div><b>Full performance</b>On Windows it sets the game to use your high-performance graphics card, keeps Game Mode on, and boosts its priority when you press Play. On a Mac it warns you if Low Power Mode is slowing things down.</div>
+    <div><b>Checked and safe</b>Every game downloads from its official release and is checked against the official checksum before it's installed. Speed check shows which of your apps run natively.</div>
+  </div>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="num">1</span><h2 id="s1">Pick your computer</h2></div>
+    <p class="detect" id="detect" hidden></p>
+    <fieldset>
+      <legend>Computer</legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="os" value="mac">
+          <span class="title">
+            <svg class="os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 19.5h21"/></svg>
+            Mac<span class="badge" data-badge="mac" hidden>Your computer</span>
+          </span>
+          <span class="sub">MacBook, iMac, Mac mini, Mac Studio, Mac Pro</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="os" value="win">
+          <span class="title">
+            <svg class="os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+            Windows<span class="badge" data-badge="win" hidden>Your computer</span>
+          </span>
+          <span class="sub">Windows 10 or 11 PC or laptop</span>
+        </label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="step" aria-labelledby="s2" id="step2" hidden>
+    <div class="step-head"><span class="num">2</span><h2 id="s2">Pick your chip</h2></div>
+    <fieldset>
+      <legend>Chip</legend>
+      <div class="choices" id="chips"></div>
+    </fieldset>
+    <p class="hint" id="howto"></p>
+  </section>
+
+  <section class="step" aria-labelledby="s3" id="step3" hidden>
+    <div class="step-head"><span class="num">3</span><h2 id="s3">Download</h2></div>
+    <div class="download">
+      <div class="dl-row">
+        <a class="btn" id="dl" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg>
+          <span id="dl-label">Download</span>
+        </a>
+        <span class="dl-meta" id="dl-meta"></span>
+      </div>
+      <p class="why" id="why"></p>
+
+      <div class="install" id="install-mac" hidden>
+        <h3>Install on your Mac</h3>
+        <ol>
+          <li>Open the downloaded zip. You get <b>Game on Mac</b>.</li>
+          <li>Drag <b>Game on Mac</b> into your <b>Applications</b> folder.</li>
+          <li>First time only: Apple hasn't reviewed (notarized) this free app, so macOS blocks it. Open <b>Terminal</b>, paste this, and press Return:
+            <div class="cmd"><code id="mac-cmd">xattr -cr "/Applications/Game on Mac.app"</code><button class="copy" data-copy="mac-cmd" type="button">Copy</button></div>
+            <span class="note">Or try to open the app, then go to System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</span>
+          </li>
+          <li>Open Game on Mac from Launchpad or Spotlight. Games you get inside the app don't need step 3.</li>
+        </ol>
+      </div>
+
+      <div class="install" id="install-win" hidden>
+        <h3>Install on Windows</h3>
+        <ol>
+          <li>Right-click the downloaded zip and choose <b>Extract All</b>.</li>
+          <li>Double-click <b>Game on Mac.exe</b>. There's nothing to install.</li>
+          <li>If "Windows protected your PC" appears, click <b>More info</b>, then <b>Run anyway</b>. It shows because this free app isn't code-signed.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-head"><span class="num">★</span><h2 id="s4">Games in the store</h2></div>
+    <div class="games" id="games"></div>
+    <p class="hint">All free and open source, downloaded from each game's official GitHub releases. New games show up in the app without updating it.</p>
+  </section>
+
+  <footer id="footer">Game on Mac</footer>
+</main>
+
+<script>
+  const BASE = "https://github.com/crust4real/game-on-mac/releases/latest/download/";
+
+  const CHIPS = {
+    mac: [
+      { id: "mac-arm", title: "Apple chip", sub: "M1, M2, M3, M4 and newer", file: "GameOnMac-mac-apple-silicon.zip",
+        label: "Download for Mac (Apple chip)",
+        why: "The app is built natively for Apple chips (arm64), with no Rosetta needed, and gets you the Apple-chip version of each game whenever one exists." },
+      { id: "mac-intel", title: "Intel processor", sub: "Intel Core i5, i7, i9 and others", file: "GameOnMac-mac-intel.zip",
+        label: "Download for Mac (Intel)",
+        why: "The app is built natively for Intel Macs (x86-64) and gets you the Intel version of each game." },
+    ],
+    win: [
+      { id: "win-x64", title: "Intel or AMD", sub: "Most Windows PCs (x64)", file: "GameOnMac-windows-x64.zip",
+        label: "Download for Windows (x64)",
+        why: "The app is built natively for x64 processors. One file, nothing to install." },
+      { id: "win-arm", title: "ARM", sub: "Snapdragon / Copilot+ PCs", file: "GameOnMac-windows-arm64.zip",
+        label: "Download for Windows on ARM",
+        why: "The app is built natively for ARM64. Games with an ARM version get it; the rest run through Windows 11's built-in x64 emulation, and the store tells you which is which." },
+    ],
+  };
+
+  const HOWTO = {
+    mac: "Not sure? Click the <strong>Apple menu</strong> → <strong>About This Mac</strong>. If it lists <strong>Chip</strong> (Apple M1, M2…), pick Apple chip. If it lists <strong>Processor</strong> (Intel…), pick Intel.",
+    win: "Not sure? Open <strong>Settings</strong> → <strong>System</strong> → <strong>About</strong> and look at <strong>System type</strong>: \"x64-based processor\" means Intel or AMD; \"ARM-based processor\" means ARM.",
+  };
+
+  let sizes = {}, detected = { os: null, arch: null, sure: false };
+  const $ = (id) => document.getElementById(id);
+
+  function fmtSize(bytes) { return bytes ? (bytes / 1e6).toFixed(1) + " MB" : ""; }
+
+  function chooseOs(os, chipId) {
+    document.querySelectorAll('input[name="os"]').forEach((r) => (r.checked = r.value === os));
+    $("step2").hidden = false;
+    $("howto").innerHTML = HOWTO[os];
+
+    const recommended = detected.os === os && detected.sure ? recommendedChip(os) : null;
+    $("chips").innerHTML = CHIPS[os].map((c) => `
+      <label class="choice">
+        <input type="radio" name="chip" value="${c.id}">
+        <span class="title"><span class="radio"></span>${c.title}${c.id === recommended ? '<span class="badge">Your chip</span>' : ""}</span>
+        <span class="sub">${c.sub}</span>
+      </label>`).join("");
+    document.querySelectorAll('input[name="chip"]').forEach((r) => r.addEventListener("change", () => chooseChip(r.value)));
+
+    const pick = chipId || recommended;
+    if (pick) chooseChip(pick); else resetDownload();
+  }
+
+  function recommendedChip(os) {
+    if (os === "mac") return detected.arch === "arm" ? "mac-arm" : "mac-intel";
+    return detected.arch === "arm" ? "win-arm" : "win-x64";
+  }
+
+  function chooseChip(id) {
+    const os = id.startsWith("mac") ? "mac" : "win";
+    const chip = CHIPS[os].find((c) => c.id === id);
+    document.querySelectorAll('input[name="chip"]').forEach((r) => (r.checked = r.value === id));
+    $("step3").hidden = false;
+    const dl = $("dl");
+    dl.href = BASE + chip.file;
+    dl.removeAttribute("aria-disabled");
+    $("dl-label").textContent = chip.label;
+    const size = fmtSize(sizes[chip.file]);
+    $("dl-meta").innerHTML = `<b>${chip.file}</b>${size ? " · " + size : ""}`;
+    $("why").textContent = chip.why;
+    $("install-mac").hidden = os !== "mac";
+    $("install-win").hidden = os !== "win";
+    history.replaceState(null, "", "#" + id);
+  }
+
+  function resetDownload() {
+    $("step3").hidden = true;
+    $("dl").setAttribute("aria-disabled", "true");
+    $("dl").href = "#";
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  // Best-effort detection. Browsers don't always say which chip you have, so we only
+  // mark a chip as "Your chip" when the browser gives a clear answer.
+  async function detect() {
+    const ua = navigator.userAgent, plat = navigator.platform || "";
+    let os = /Mac/i.test(plat) || /Macintosh/.test(ua) ? "mac" : /Win/i.test(plat) || /Windows/.test(ua) ? "win" : null;
+    let arch = null, sure = false;
+
+    // Phones and tablets can't run it (iPads also report "Macintosh", so check for touch).
+    const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile)
+      || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1);
+    if (mobile) return { os: null, arch: null, sure: false, mobile: true };
+
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      try {
+        const v = await navigator.userAgentData.getHighEntropyValues(["architecture", "platform"]);
+        if (v.platform === "macOS") os = "mac";
+        if (v.platform === "Windows") os = "win";
+        if (v.architecture === "arm") { arch = "arm"; sure = true; }
+        else if (v.architecture === "x86") { arch = "x86"; sure = true; }
+      } catch (e) { /* not available */ }
+    }
+
+    if (os === "mac" && !sure) {
+      try {
+        const gl = document.createElement("canvas").getContext("webgl");
+        const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+        const r = gl ? String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : "";
+        if (/Apple M\d/i.test(r)) { arch = "arm"; sure = true; }
+        else if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(r)) { arch = "x86"; sure = true; }
+      } catch (e) { /* no WebGL */ }
+    }
+    return { os, arch, sure };
+  }
+
+  function showDetected() {
+    const el = $("detect");
+    if (detected.mobile) {
+      el.innerHTML = "Game on Mac runs on <b>Mac</b> and <b>Windows</b> computers, not phones or tablets. Open this page on your computer, or pick it below.";
+    } else if (!detected.os) {
+      el.innerHTML = "Game on Mac runs on <b>Mac</b> and <b>Windows</b> computers. Pick yours below.";
+    } else {
+      const osName = detected.os === "mac" ? "a Mac" : "a Windows PC";
+      const chipName = !detected.sure ? null
+        : detected.os === "mac" ? (detected.arch === "arm" ? "an Apple chip" : "an Intel processor")
+        : (detected.arch === "arm" ? "an ARM processor" : "an Intel or AMD processor");
+      el.innerHTML = chipName
+        ? `It looks like you're on <b>${osName}</b> with <b>${chipName}</b>. We've picked that for you. Change it if it's wrong.`
+        : `It looks like you're on <b>${osName}</b>. Your browser doesn't say which chip it has, so pick it in step 2.`;
+      document.querySelector(`[data-badge="${detected.os}"]`).hidden = false;
+    }
+    el.hidden = false;
+  }
+
+  document.querySelectorAll('input[name="os"]').forEach((r) => r.addEventListener("change", () => chooseOs(r.value)));
+
+  document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($(b.dataset.copy).textContent);
+      b.textContent = "Copied";
+    } catch (e) {
+      b.textContent = "Select & copy";
+    }
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  }));
+
+  (async function init() {
+    try {
+      const info = await (await fetch("downloads.json", { cache: "no-store" })).json();
+      sizes = info.files || {};
+      $("footer").textContent = `Game on Mac ${info.version} · Mac (Apple chip & Intel) and Windows (x64 & ARM)`;
+    } catch (e) { /* sizes are optional */ }
+    renderGames();
+
+    detected = await detect();
+    showDetected();
+
+    const fromHash = location.hash.slice(1);
+    if (/^(mac|win)-/.test(fromHash)) chooseOs(fromHash.split("-")[0], fromHash);
+    else if (detected.os) chooseOs(detected.os);
+  })();
+
+  // The same catalog the app reads.
+  async function renderGames() {
+    const el = $("games");
+    try {
+      const cat = await (await fetch("catalog.json", { cache: "no-store" })).json();
+      const names = { "mac:arm64": "Apple chip", "mac:x64": "Intel Mac", "mac:universal": "Mac (Universal)", "mac:any": "Mac",
+                      "win:x64": "Windows x64", "win:arm64": "Windows ARM", "win:x86": "Windows 32-bit" };
+      el.innerHTML = "";
+      for (const app of cat.apps) {
+        const card = document.createElement("div");
+        card.className = "game";
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.style.background = /^#[0-9a-f]{6}$/i.test(app.color) ? app.color : "#5ae6ff";
+        const words = app.name.split(/\s+/);
+        tile.textContent = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : app.name[0].toUpperCase() + (app.name[1] || "").toLowerCase();
+        const text = document.createElement("div");
+        const b = document.createElement("b"); b.textContent = app.name;
+        const g = document.createElement("span"); g.textContent = `${app.genre} · ${app.developer}`;
+        const builds = document.createElement("span"); builds.className = "builds";
+        builds.textContent = "Builds: " + [...new Set(app.builds.map((x) => names[x.platform + ":" + x.arch] || x.platform))].join(" · ");
+        text.append(b, g, builds);
+        card.append(tile, text);
+        el.append(card);
+      }
+    } catch (e) {
+      el.textContent = "Couldn't load the game list.";
+    }
+  }
+
+  // Drifting starfield.
+  (function stars() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = $("stars"), ctx = c.getContext("2d");
+    let w, h, dots;
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = Array.from({ length: Math.round(w * h / 9000) }, () => {
+        const d = Math.random();
+        return { x: Math.random() * w, y: Math.random() * h, s: 0.5 + d * 1.4, v: 6 + d * 30, a: 0.25 + d * 0.6 };
+      });
+    }
+    let last = performance.now();
+    function frame(t) {
+      const dt = Math.min((t - last) / 1000, 0.05); last = t;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of dots) {
+        p.y += p.v * dt;
+        if (p.y > h + 2) { p.y = -2; p.x = Math.random() * w; }
+        ctx.globalAlpha = p.a;
+        ctx.fillStyle = "#cfd6ff";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    addEventListener("resize", resize);
+    resize();
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
