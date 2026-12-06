@@ -224,6 +224,98 @@
       "price": 0
     }
   ],
+  "popular": [
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "aliases": ["fortnite", "fn", "fortnite battle royale"],
+      "color": "#7b5cff",
+      "note": "Can't run with Wine: Epic's anti-cheat blocks it. Play it free in the cloud instead: it streams from Xbox Cloud Gaming in your web browser, with a free Microsoft account (ads and time limits may apply).",
+      "routes": [
+        { "kind": "cloud", "label": "Play free in the cloud", "url": "https://www.xbox.com/play/games/fortnite/BT5P2X999VH2", "service": "Xbox Cloud Gaming" },
+        { "kind": "page", "label": "Or GeForce NOW", "url": "https://play.geforcenow.com/" }
+      ]
+    },
+    {
+      "id": "minecraft-bedrock",
+      "name": "Minecraft: Bedrock Edition",
+      "aliases": ["minecraft", "bedrock", "minecraft bedrock", "mcpe", "mc", "minecraft for windows"],
+      "color": "#4caf50",
+      "note": "Bedrock has no Mac version, and on Windows it only comes from the Microsoft Store, which Wine can't run. Minecraft for PC comes with Java Edition too, and Java Edition has a Mac version.",
+      "routes": [
+        { "kind": "page", "label": "Get Minecraft for Mac", "url": "https://www.minecraft.net/en-us/download" }
+      ]
+    },
+    {
+      "id": "gta-v",
+      "name": "Grand Theft Auto V",
+      "aliases": ["gta", "gta 5", "gta v", "gta5", "gtav", "grand theft auto", "gta online"],
+      "color": "#2e9e5b",
+      "note": "GTA Online can't run with Wine: its BattlEye anti-cheat blocks it, and Rockstar keeps its games off GeForce NOW. Story mode might start through Steam for Windows, but it's a big DirectX 11/12 game, so expect it to be slow or not start.",
+      "routes": [
+        { "kind": "wine", "label": "Get Steam for Windows", "winget": "Valve.Steam" }
+      ]
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "aliases": ["roblox"],
+      "color": "#e2231a",
+      "note": "Roblox has its own Mac version, the best way to play. Its Windows version can't run with Wine: Roblox's anti-cheat blocks Wine.",
+      "routes": [
+        { "kind": "page", "label": "Get Roblox for Mac", "url": "https://www.roblox.com/download" }
+      ]
+    },
+    {
+      "id": "league-of-legends",
+      "name": "League of Legends",
+      "aliases": ["league", "league of legends", "lol", "tft", "teamfight tactics"],
+      "color": "#c89b3c",
+      "note": "Riot makes a Mac version, so you don't need Wine for it.",
+      "routes": [
+        { "kind": "page", "label": "Get League for Mac", "url": "https://www.leagueoflegends.com/en-us/download/" }
+      ]
+    },
+    {
+      "id": "apex-legends",
+      "name": "Apex Legends",
+      "aliases": ["apex", "apex legends"],
+      "color": "#da292a",
+      "note": "Can't run with Wine: EA blocks it on Wine and Proton (Linux, Steam Deck). It's free to stream with GeForce NOW instead (free tier: 1-hour sessions).",
+      "routes": [
+        { "kind": "cloud", "label": "Play in the cloud", "url": "https://play.geforcenow.com/", "service": "GeForce NOW" }
+      ]
+    },
+    {
+      "id": "valorant",
+      "name": "VALORANT",
+      "aliases": ["valorant", "val"],
+      "color": "#ff4655",
+      "note": "Can't be played on a Mac: Riot's Vanguard anti-cheat needs Windows itself, so it blocks Wine and virtual machines, and Riot makes no Mac version.",
+      "routes": []
+    },
+    {
+      "id": "counter-strike-2",
+      "name": "Counter-Strike 2",
+      "aliases": ["cs2", "cs", "counter strike", "counter-strike", "csgo", "cs go"],
+      "color": "#de9b35",
+      "note": "Valve stopped making a Mac version in 2023. Steam for Windows with Wine is the only way to try it here, and it may not start.",
+      "routes": [
+        { "kind": "wine", "label": "Get Steam for Windows", "winget": "Valve.Steam" }
+      ]
+    },
+    {
+      "id": "geforce-now",
+      "name": "Your other PC games, in the cloud",
+      "aliases": ["geforce", "geforce now", "gfn", "cloud", "steam", "epic"],
+      "color": "#76b900",
+      "note": "GeForce NOW streams many PC games you already own on Steam, Epic and other stores, on a Mac too. Its free tier has 1-hour sessions and ads. Check its game list for yours.",
+      "routes": [
+        { "kind": "page", "label": "GeForce NOW game list", "url": "https://www.nvidia.com/en-us/geforce-now/games/" },
+        { "kind": "page", "label": "Get GeForce NOW for Mac", "url": "https://www.nvidia.com/en-us/geforce-now/download/" }
+      ]
+    }
+  ],
   "wine": {
     "version": "11.23 (staging)",
     "url": "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.23/wine-staging-11.23-macos-x64.tar.xz",
