@@ -223,5 +223,11 @@
       ],
       "price": 0
     }
-  ]
+  ],
+  "wine": {
+    "version": "11.23 (staging)",
+    "url": "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.23/wine-staging-11.23-macos-x64.tar.xz",
+    "size": 228346412,
+    "sha256": "a0ed1eb91bdb90e255c62c4ad60521ac4b7b88bbb8759775c61d8921ef5eed63"
+  }
 }
