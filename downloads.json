@@ -1,15 +1,15 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "files": {
-    "GameOnMac-mac-apple-silicon.zip": 29050350,
-    "GameOnMac-mac-intel.zip": 30519916,
-    "GameOnMac-windows-arm64.zip": 28459821,
-    "GameOnMac-windows-x64.zip": 29897196
+    "GameOnMac-mac-apple-silicon.zip": 29059214,
+    "GameOnMac-mac-intel.zip": 30529422,
+    "GameOnMac-windows-arm64.zip": 28469106,
+    "GameOnMac-windows-x64.zip": 29912903
   },
   "sha256": {
-    "GameOnMac-mac-apple-silicon.zip": "d03bef8c7c5e7a431dfc18d9b246dd9ab7ab9ef00f408a077abc7ec3c0fa52d6",
-    "GameOnMac-mac-intel.zip": "eb3c3f5bfa8d4d4ce9251ee867f4992e70350e7cdafc2f627cb8cda7bef3c26a",
-    "GameOnMac-windows-arm64.zip": "ab9d1be588356a3f5c334bdd2d2523ea020100e9f64f6f411b1d626dad2fac84",
-    "GameOnMac-windows-x64.zip": "fa59711bf428317ab63d9c19208ca1dc7ef78d52e7ff0fc9606116a745ddb632"
+    "GameOnMac-mac-apple-silicon.zip": "1da4a2904d389e47272a332c51ac2eb774597ac86e664899e3474f008f23ca69",
+    "GameOnMac-mac-intel.zip": "c3cc21803c89eb1cdffebf00013274ef2300a154d6a8957cd7317bddbad03cbe",
+    "GameOnMac-windows-arm64.zip": "e912446e52ba4910defe1f1988247e145bcc00c6964a388b37c8c653441114a6",
+    "GameOnMac-windows-x64.zip": "bca0a7d02ef2b26a1d6e5bdcf98dd6fef673f35497b90c38c0ec0c518be6029f"
   }
 }
