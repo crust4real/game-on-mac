@@ -251,7 +251,7 @@
     },
     {
       "id": "minecraft-bedrock",
-      "name": "Minecraft: Bedrock Edition",
+      "name": "Minecraft",
       "aliases": [
         "minecraft",
         "bedrock",
@@ -261,11 +261,16 @@
         "minecraft for windows"
       ],
       "color": "#4caf50",
-      "note": "Bedrock has no Mac version, and on Windows it only comes from the Microsoft Store, which Wine can't run. Minecraft for PC comes with Java Edition too, and Java Edition has a Mac version.",
+      "note": "Bedrock Edition has no Mac version and can't run with Wine (it only comes from the Microsoft Store). Play gets Minecraft: Java Edition's official launcher from Mojang and opens it: sign in with your Microsoft account. Minecraft for PC comes with Java Edition, so if you bought it for PC, you can play. Java can't join Bedrock-only worlds or Realms; servers with Geyser let both play together.",
       "routes": [
         {
+          "kind": "store",
+          "label": "Play Java Edition",
+          "app": "minecraft-java"
+        },
+        {
           "kind": "page",
-          "label": "Get Minecraft for Mac",
+          "label": "Minecraft's download page",
           "url": "https://www.minecraft.net/en-us/download"
         }
       ]
@@ -412,5 +417,29 @@
     "url": "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.23/wine-staging-11.23-macos-x64.tar.xz",
     "size": 228346412,
     "sha256": "a0ed1eb91bdb90e255c62c4ad60521ac4b7b88bbb8759775c61d8921ef5eed63"
-  }
+  },
+  "launchers": [
+    {
+      "id": "minecraft-java",
+      "name": "Minecraft: Java Edition",
+      "developer": "Mojang Studios",
+      "genre": "Sandbox",
+      "color": "#4caf50",
+      "version": "2024.10",
+      "description": "Mojang's official Minecraft launcher for Mac, downloaded from Mojang. Sign in with the Microsoft account you play Minecraft with: Java Edition runs natively on your Mac, and Minecraft for PC comes with it.",
+      "source": "https://www.minecraft.net/en-us/download",
+      "priceNote": "Needs Minecraft",
+      "price": 0,
+      "builds": [
+        {
+          "platform": "mac",
+          "arch": "any",
+          "format": "dmg",
+          "url": "https://launcher.mojang.com/download/Minecraft.dmg",
+          "size": 2656665,
+          "sha256": "82c59d9b3285017e2d6d1b035f539415c1feb50d7875a4f034cc29af27327b48"
+        }
+      ]
+    }
+  ]
 }
