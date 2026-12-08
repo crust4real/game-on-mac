@@ -234,20 +234,8 @@
         "fortnite battle royale"
       ],
       "color": "#7b5cff",
-      "note": "Can't run on a Mac itself, with any app: Epic's anti-cheat blocks Wine and Epic makes no Mac version. Play streams it from Xbox Cloud Gaming in your web browser instead, free with a Microsoft account (sign in once; ads and time limits may apply).",
-      "routes": [
-        {
-          "kind": "cloud",
-          "label": "Play in the cloud",
-          "url": "https://www.xbox.com/play/games/fortnite/BT5P2X999VH2",
-          "service": "Xbox Cloud Gaming"
-        },
-        {
-          "kind": "page",
-          "label": "Or GeForce NOW",
-          "url": "https://play.geforcenow.com/"
-        }
-      ]
+      "note": "Can't run on a Mac itself, with any app: Epic makes no Mac version, and Fortnite's anti-cheat blocks Wine. Game on Mac only plays games on your Mac, so there's no button for it.",
+      "routes": []
     },
     {
       "id": "minecraft-bedrock",
@@ -288,7 +276,7 @@
         "gta online"
       ],
       "color": "#2e9e5b",
-      "note": "Play starts it on your Mac through Steam for Windows (Game on Mac sets everything up). The first time, Steam asks you to sign in and downloads the game; it needs GTA V Legacy in your Steam library, plus Rockstar's own launcher and sign-in. It's a big DirectX 11 game, so it may be slow or not start. GTA Online can't run on a Mac: its BattlEye anti-cheat blocks Wine.",
+      "note": "Play starts it on your Mac through Steam for Windows: Game on Mac sets everything up, including DirectX 11 drawn with Metal (DXVK). The first time, Steam asks you to sign in and downloads the game; it needs GTA V Legacy in your Steam library, plus Rockstar's own launcher and sign-in. Story mode only: GTA Online's anti-cheat blocks Wine. It's a big game, so it may be slow or not start.",
       "routes": [
         {
           "kind": "wine",
@@ -305,11 +293,16 @@
         "roblox"
       ],
       "color": "#e2231a",
-      "note": "Roblox has its own Mac version, the best way to play. Its Windows version can't run with Wine: Roblox's anti-cheat blocks Wine.",
+      "note": "Play gets Roblox's own Mac app from Roblox and opens it: sign in with your Roblox account, and it keeps itself up to date. Its Windows version can't run with Wine: Roblox's anti-cheat blocks Wine.",
       "routes": [
         {
+          "kind": "store",
+          "label": "Play Roblox",
+          "app": "roblox"
+        },
+        {
           "kind": "page",
-          "label": "Get Roblox for Mac",
+          "label": "Roblox's download page",
           "url": "https://www.roblox.com/download"
         }
       ]
@@ -342,15 +335,8 @@
         "apex legends"
       ],
       "color": "#da292a",
-      "note": "Can't run with Wine: EA blocks it on Wine and Proton (Linux, Steam Deck). It's free to stream with GeForce NOW instead (free tier: 1-hour sessions).",
-      "routes": [
-        {
-          "kind": "cloud",
-          "label": "Play in the cloud",
-          "url": "https://play.geforcenow.com/",
-          "service": "GeForce NOW"
-        }
-      ]
+      "note": "Can't run on a Mac itself: EA makes no Mac version, and since 2024 it blocks Apex on Wine and Proton (Linux, Steam Deck). Game on Mac only plays games on your Mac, so there's no button for it.",
+      "routes": []
     },
     {
       "id": "valorant",
@@ -375,7 +361,7 @@
         "cs go"
       ],
       "color": "#de9b35",
-      "note": "Play starts it on your Mac through Steam for Windows (Game on Mac sets everything up). The first time, Steam asks you to sign in and downloads the game (free). Valve stopped making a Mac version in 2023, and it may not start with Wine.",
+      "note": "Play starts it on your Mac through Steam for Windows: Game on Mac sets everything up, including DirectX 11 drawn with Metal (DXVK). The first time, Steam asks you to sign in and downloads the game (free). Valve stopped making a Mac version in 2023, and it may still not start.",
       "routes": [
         {
           "kind": "wine",
@@ -386,28 +372,25 @@
       ]
     },
     {
-      "id": "geforce-now",
-      "name": "Your other PC games, in the cloud",
+      "id": "steam-windows",
+      "name": "Your other Windows games (Steam)",
       "aliases": [
+        "steam",
+        "steam games",
+        "pc games",
+        "windows games",
+        "other games",
         "geforce",
         "geforce now",
-        "gfn",
-        "cloud",
-        "steam",
-        "epic"
+        "cloud"
       ],
-      "color": "#76b900",
-      "note": "GeForce NOW streams many PC games you already own on Steam, Epic and other stores, on a Mac too. Its free tier has 1-hour sessions and ads. Check its game list for yours.",
+      "color": "#66c0f4",
+      "note": "Play sets up Steam for Windows on your Mac and opens it. Sign in, then install and play your Steam games on your Mac itself, not in the cloud. DirectX 9, 10 and 11 games have the best chance; DirectX 12 games and games with anti-cheat (like Apex Legends or GTA Online) can't run.",
       "routes": [
         {
-          "kind": "page",
-          "label": "GeForce NOW game list",
-          "url": "https://www.nvidia.com/en-us/geforce-now/games/"
-        },
-        {
-          "kind": "page",
-          "label": "Get GeForce NOW for Mac",
-          "url": "https://www.nvidia.com/en-us/geforce-now/download/"
+          "kind": "wine",
+          "label": "Open Steam",
+          "winget": "Valve.Steam"
         }
       ]
     }
@@ -440,6 +423,41 @@
           "sha256": "82c59d9b3285017e2d6d1b035f539415c1feb50d7875a4f034cc29af27327b48"
         }
       ]
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "developer": "Roblox Corporation",
+      "genre": "Sandbox",
+      "color": "#e2231a",
+      "version": "0.749",
+      "description": "Roblox's own Mac app, downloaded from Roblox. Sign in with your Roblox account; it keeps itself up to date.",
+      "source": "https://www.roblox.com/download",
+      "price": 0,
+      "builds": [
+        {
+          "platform": "mac",
+          "arch": "arm64",
+          "format": "zip",
+          "url": "https://setup.rbxcdn.com/mac/arm64/version-b1d67a8b6a484cff-RobloxPlayer.zip",
+          "size": 152490380,
+          "sha256": "b30335ee33ca05b989e4ebaaf1b80811163d1a7cd275c01ccc90d33cbfa6a7fd"
+        },
+        {
+          "platform": "mac",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://setup.rbxcdn.com/mac/version-b1d67a8b6a484cff-RobloxPlayer.zip",
+          "size": 160396112,
+          "sha256": "f184028330b8f6c3069f1845a7bb7beace251c92119fdce32a48b400421c4444"
+        }
+      ]
     }
-  ]
+  ],
+  "dxvk": {
+    "version": "1.10.3 (macOS)",
+    "url": "https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507-repack/dxvk-macOS-async-v1.10.3-20230507-repack.tar.gz",
+    "size": 2793443,
+    "sha256": "acd1520ad105d8ef124a09c8e11a259a5dc8bdc565ad18e0e52693f9807b2477"
+  }
 }
