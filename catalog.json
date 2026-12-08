@@ -234,8 +234,20 @@
         "fortnite battle royale"
       ],
       "color": "#7b5cff",
-      "note": "Can't run on a Mac itself, with any app: Epic makes no Mac version, and Fortnite's anti-cheat blocks Wine. Game on Mac only plays games on your Mac, so there's no button for it.",
-      "routes": []
+      "note": "Nothing to download: Play in your browser streams Fortnite to your Mac from Xbox Cloud Gaming, free with a Microsoft account (ads play before you start, and each session has a time limit). The first time, sign in with a Microsoft account; Fortnite then asks to link your Epic account, so your progress carries over. It can't run on the Mac itself: Epic makes no Mac version, and its anti-cheat blocks Wine.",
+      "routes": [
+        {
+          "kind": "cloud",
+          "label": "Play in your browser",
+          "url": "https://www.xbox.com/play/games/fortnite/BT5P2X999VH2",
+          "service": "Xbox Cloud Gaming"
+        },
+        {
+          "kind": "page",
+          "label": "Or GeForce NOW",
+          "url": "https://play.geforcenow.com/"
+        }
+      ]
     },
     {
       "id": "minecraft-bedrock",
@@ -249,7 +261,7 @@
         "minecraft for windows"
       ],
       "color": "#4caf50",
-      "note": "Bedrock Edition has no Mac version and can't run with Wine (it only comes from the Microsoft Store). Play gets Minecraft: Java Edition's official launcher from Mojang and opens it: sign in with your Microsoft account. Minecraft for PC comes with Java Edition, so if you bought it for PC, you can play. Java can't join Bedrock-only worlds or Realms; servers with Geyser let both play together.",
+      "note": "Bedrock Edition can't be played on a Mac without downloading it: it has no Mac version, it isn't on Xbox Cloud Gaming or GeForce NOW, and it can't run with Wine. Play gets Minecraft: Java Edition, Mojang's own Mac version, in one tap (a small launcher; sign in with your Microsoft account, and Minecraft for PC includes it). With nothing to download, Minecraft Classic, the free 2009 version (building only), plays in your browser. Servers with Geyser let Java and Bedrock players play together.",
       "routes": [
         {
           "kind": "store",
@@ -258,8 +270,8 @@
         },
         {
           "kind": "page",
-          "label": "Minecraft's download page",
-          "url": "https://www.minecraft.net/en-us/download"
+          "label": "Minecraft Classic in your browser",
+          "url": "https://classic.minecraft.net/"
         }
       ]
     },
@@ -335,8 +347,15 @@
         "apex legends"
       ],
       "color": "#da292a",
-      "note": "Can't run on a Mac itself: EA makes no Mac version, and since 2024 it blocks Apex on Wine and Proton (Linux, Steam Deck). Game on Mac only plays games on your Mac, so there's no button for it.",
-      "routes": []
+      "note": "Nothing to download: Play in your browser streams Apex Legends from GeForce NOW, free with an NVIDIA account (ads before you play, 1-hour sessions). Add Apex (free) to your Steam or EA library first. It can't run on the Mac itself: EA makes no Mac version and blocks Apex on Wine.",
+      "routes": [
+        {
+          "kind": "cloud",
+          "label": "Play in your browser",
+          "url": "https://play.geforcenow.com/",
+          "service": "GeForce NOW"
+        }
+      ]
     },
     {
       "id": "valorant",
@@ -385,12 +404,17 @@
         "cloud"
       ],
       "color": "#66c0f4",
-      "note": "Play sets up Steam for Windows on your Mac and opens it. Sign in, then install and play your Steam games on your Mac itself, not in the cloud. DirectX 9, 10 and 11 games have the best chance; DirectX 12 games and games with anti-cheat (like Apex Legends or GTA Online) can't run.",
+      "note": "Open Steam sets up Steam for Windows on your Mac and opens it: sign in, then install and play your Steam games on your Mac itself. DirectX 9, 10 and 11 games have the best chance; DirectX 12 games and games with anti-cheat can't run. With nothing to download, GeForce NOW streams many Steam and Epic games you own in your browser (free with ads and 1-hour sessions).",
       "routes": [
         {
           "kind": "wine",
           "label": "Open Steam",
           "winget": "Valve.Steam"
+        },
+        {
+          "kind": "page",
+          "label": "Or stream them: GeForce NOW",
+          "url": "https://play.geforcenow.com/"
         }
       ]
     }
